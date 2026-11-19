@@ -1,48 +1,10 @@
 Welcome to the EPP622-2026-Test4 wiki!
 
-## Map the trimmed reads to the whole genome with minimap2
+## Download .sra files from supplementary data source
 
 ```bash
 #!/bin/bash
-#SBATCH --job-name minimap2
-#SBATCH --nodes=1
-#SBATCH --cpus-per-task=8
-#SBATCH -A ISAAC-UTK0505
-#SBATCH --partition=campus
-#SBATCH --qos=campus
-#SBATCH --time=08:00:00
-#SBATCH --mem=60G
-#SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=rkucera@utk.edu
-
-# Activate the conda environment
-eval "$(conda shell.bash hook)"
-conda activate svs
-
-# Run minimap2 on two sequence sets
-for FASTQ in /lustre/isaac24/proj/UTK0505/rkucera/module3/CherBrave3.trimmed.fq.gz
-do
-
-  # The */ matches any text ending with a forward sla$
-  SAMPLE="${FASTQ##*/}"
-  # second, remove trimmed.fq.gz from the file name
-  SAMPLE="${SAMPLE%.trimmed.fq.gz}"
-
-  # minimap2 memory is based on index size; samtools $
-
-  minimap2 \
-  -a -x map-hifi \
-  -t 7 \
-  /lustre/isaac24/proj/UTK0505/test3_option1/genome_assembly/AppSpring_1.0.0_Hap1.Chr.fasta \
-  $FASTQ \
-  | samtools sort -@ 7 -m 6G -O BAM \
-  -o $SAMPLE.bam
-  samtools index $SAMPLE.bam
-  samtools stats $SAMPLE.bam > $SAMPLE.stats.txt
-  samtools coverage $SAMPLE.bam > $SAMPLE.coverage.txt
-done
-
-
+prefetch --option-file SRR_Acc_List.txt
 ```
 minimap2 data and code: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap`
 
