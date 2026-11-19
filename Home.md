@@ -11,6 +11,8 @@ mkdir ctrl
 mv SRR13615650  SRR13615651  SRR13615652  SRR13615653  SRR13615654  ctrl/
 mkdir Ob_F
 mv SRR13615655  SRR13615656  SRR13615657  SRR13615658  SRR13615659 Ob_F/
+```
+
 
 ## Call structural variants on that BAM with cuteSV.
 ```bash
@@ -72,11 +74,3 @@ path to bam file stats: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap/C
 | 1000-10000 bp | 0 | 0 | 2411 | 5589 | 338 | 79 | 73 | 97 | 2712 | 3731 | 0 | 0 |
 | 10000+ bp | 0 | 0 | 666 | 1779 | 87 | 87 | 67 | 134 | 61 | 144 | 0 | 0 |
 
-## Reflection
-
-Chromosome 9 results from lab show lower amounts of deletions, duplications, and translocations across different lengths observed. This is to be expected, as chromosome 9 is only a small part of the entire genome. The red flags are in places where chromosome 9 has a higher value than the entire genome, such as 338 vs 79 inversions for 1000-10000bp. This would not make sense and likely is a false positive from the chromosome 9 analysis.
-
-The total SV calls on chromosome 9 from lab was 30,095, whereas the total SV calls from the whole genome is 77,886. Chromosome 9 had 3892 deletions, 11,716 duplications, 532 inversions, 4037 insertions, and 9918 translocations. 
-The whole genome had 14986 deletions, 26170 duplications, 174 inversions, 13267 insertions, and 20461 translocations. 
-
-A situation where you would only have a partial reference could be working on an extinct organism with degraded DNA. This could lead you to an incorrect calling of SVs because you have low confidence in the reference and your results could be more accurate in certain areas of the genome.
