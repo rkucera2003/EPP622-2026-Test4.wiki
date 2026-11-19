@@ -29,7 +29,7 @@ for f in *.sra; do
 > 
 > done
 ```
-Run FASTQ for all files
+## Run FASTQ for all files
 ```bash
 nano fastqc.slurm
 
