@@ -3,11 +3,14 @@ Welcome to the EPP622-2026-Test4 wiki!
 ## Download .sra files from supplementary data source
 
 ```bash
-#!/bin/bash
 prefetch --option-file SRR_Acc_List.txt
 ```
-minimap2 data and code: `/lustre/isaac24/proj/UTK0505/rkucera/test3/01_minimap`
-
+Organize data by treatment type
+```bash
+mkdir ctrl
+mv SRR13615650  SRR13615651  SRR13615652  SRR13615653  SRR13615654  ctrl/
+mkdir Ob_F
+mv SRR13615655  SRR13615656  SRR13615657  SRR13615658  SRR13615659 Ob_F/
 
 ## Call structural variants on that BAM with cuteSV.
 ```bash
