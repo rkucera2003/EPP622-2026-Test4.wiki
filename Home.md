@@ -55,10 +55,13 @@ fastqc \
 ```bash
  sbatch fastqc.slurm
 ```
+FASTQC output path:/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/fastqc_output
+
 ## MultiQC
 ```bash
 multiqc ./fastqc_output
 ```
+mulitqc report path: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/multiqc_report.html
 
 ## Chromosome 9 results from lab vs. Whole-genome
 
