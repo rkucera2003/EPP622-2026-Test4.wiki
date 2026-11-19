@@ -5,15 +5,30 @@ Welcome to the EPP622-2026-Test4 wiki!
 ```bash
 prefetch --option-file SRR_Acc_List.txt
 ```
-Organize data by treatment type
+### Organize data by treatment type
 ```bash
 mkdir ctrl
 mv SRR13615650  SRR13615651  SRR13615652  SRR13615653  SRR13615654  ctrl/
 mkdir Ob_F
 mv SRR13615655  SRR13615656  SRR13615657  SRR13615658  SRR13615659 Ob_F/
 ```
-
-
+### Extract .sra files out of directories
+```bash
+# do this for all samples
+find . -type f -name "*.sra" -exec mv {} . \;
+# now remove empty directories
+find . -type d -empty -delete
+```
+### Convert .sra files to fastq
+```bash
+for f in *.sra; do
+> 
+>     echo "Processing $f"
+> 
+>     fasterq-dump --threads 2 "$f"
+> 
+> done
+```
 ## Call structural variants on that BAM with cuteSV.
 ```bash
 #!/bin/bash
