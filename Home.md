@@ -29,6 +29,33 @@ for f in *.sra; do
 > 
 > done
 ```
+Run FASTQ for all files
+```bash
+nano fastqc.slurm
+
+#!/bin/bash
+#SBATCH --job-name=fastqc_rnaseq
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=rkucera@utk.edu
+module load FastQC
+mkdir -p fastqc_output
+fastqc \
+    -o fastqc_output \
+    -t 10 \
+    /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/Ob_F/*.fastq \
+    /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/ctrl/*.fastq
+```
+### Now run it
+```bash
+ sbatch fastqc.slurm
+```
+
 ## Call structural variants on that BAM with cuteSV.
 ```bash
 #!/bin/bash
