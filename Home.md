@@ -83,10 +83,9 @@ mv /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/ctrl/ctrl_trimm
 mv /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/Ob_F/Ob_F_trimmed /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/0_fastp
 ```
 
-## Run FASTQ for all files
+## Run FASTQ for all **trimmed **files
 ```bash
 nano fastqc.slurm
-
 #!/bin/bash
 #SBATCH --job-name=fastqc_rnaseq
 #SBATCH --nodes=1
@@ -97,25 +96,26 @@ nano fastqc.slurm
 #SBATCH --time=02:00:00
 #SBATCH --mail-type=BEGIN,END,FAIL
 #SBATCH --mail-user=rkucera@utk.edu
-module load FastQC
-mkdir -p fastqc_output
+module load fastqc/0.11.9
+mkdir -p trimmed_fastqc_output
 fastqc \
-    -o fastqc_output \
+    -o trimmed_fastqc_output \
     -t 10 \
-    /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/Ob_F/*.fastq \
-    /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/ctrl/*.fastq
+    /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/0_fastp/Ob_F_trimmed/*.fastq \
+    /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/0_fastp/ctrl_trimmed/*.fastq
+
 ```
 ### Now run it
 ```bash
- sbatch fastqc.slurm
+ sbatch trimmed_fastqc.slurm
 ```
-FASTQC output path:/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/fastqc_output
+FASTQC output path:/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/trimmed_fastqc_output
 
 ## MultiQC
 ```bash
-multiqc ./fastqc_output
+multiqc ./trimmed_fastqc_output
 ```
-mulitqc report path: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/multiqc_report.html
+mulitqc report path: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/multiqc_report_1.html
 
 ## Chromosome 9 results from lab vs. Whole-genome
 
