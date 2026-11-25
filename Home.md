@@ -30,8 +30,9 @@ for f in *.sra; do
 > done
 ```
 ## FASTP
+### first will do Ob_F group
+
 ```bash
-#first will do Ob_F group
 
 #!/bin/bash
 #SBATCH --job-name=fastp_rnaseq_Ob_F
@@ -52,7 +53,7 @@ do
     /lustre/isaac24/scratch/rkucera/miniconda3/envs/rnaseq/bin/fastp -i "$R1" -I "$R2" -o Ob_F_trimmed/${SAMPLE}$
 done
 ```
-# Now we will do ctrl group
+### Now we will do ctrl group
 
 ```bash
 #!/bin/bash
@@ -74,8 +75,13 @@ do
     /lustre/isaac24/scratch/rkucera/miniconda3/envs/rnaseq/bin/fastp -i "$R1" -I "$R2" -o ctrl_trimmed/${SAMPLE}$
 done
 ```
+## Now move outputs to:
+/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/0_fastp
+```bash
+mv /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/ctrl/ctrl_trimmed /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/0_fastp
 
-
+mv /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/Ob_F/Ob_F_trimmed /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/0_fastp
+```
 
 ## Run FASTQ for all files
 ```bash
