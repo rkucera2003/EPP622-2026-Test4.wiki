@@ -29,8 +29,8 @@ for f in *.sra; do
 > 
 > done
 ```
-##FASTP
-```
+## FASTP
+```bash
 #first will do Ob_F group
 
 #!/bin/bash
@@ -50,6 +50,28 @@ do
     R2=${R1%_1.fastq}_2.fastq
     SAMPLE=${R1%_1.fastq}
     /lustre/isaac24/scratch/rkucera/miniconda3/envs/rnaseq/bin/fastp -i "$R1" -I "$R2" -o Ob_F_trimmed/${SAMPLE}$
+done
+```
+# Now we will do ctrl group
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=fastp_rnaseq_Ob_F
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=10
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=rkucera@utk.edu
+cd /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/raw_data/ctrl
+mkdir -p ctrl_trimmed
+for R1 in *_1.fastq
+do
+    R2=${R1%_1.fastq}_2.fastq
+    SAMPLE=${R1%_1.fastq}
+    /lustre/isaac24/scratch/rkucera/miniconda3/envs/rnaseq/bin/fastp -i "$R1" -I "$R2" -o ctrl_trimmed/${SAMPLE}$
 done
 ```
 
