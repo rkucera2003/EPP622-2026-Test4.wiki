@@ -28,4 +28,5 @@ STAR \
 --sjdbOverhang 75
 
 ```
-## path to output: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/refrence_genome
+## path to output: 
+/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/refrence_genome
