@@ -117,7 +117,36 @@ multiqc ./trimmed_fastqc_output
 ```
 mulitqc report path: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/multiqc_report_1.html
 
-## Chromosome 9 results from lab vs. Whole-genome
+## Mapping reads with STAR
+```bash
+#!/bin/bash
+#SBATCH --job-name star_index
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --mem=40G
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=rkucera@vols.utk.edu
+
+module load star/2.7.6a
+
+STAR \
+--runMode genomeGenerate \
+--genomeDir /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/refrence_genome \
+--genomeFastaFiles /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/refrence_genome/GRCh38.primary_assembly.genome.fa \
+--runThreadN 8 \
+--genomeSAindexNbases 14 \
+--sjdbGTFfile /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/refrence_genome/gencode.v38.primary_assembly.annotation.gtf \
+--sjdbOverhang 75
+```
+
+
+
+
+
 
 | Length | Del (Chr9) | Del (Whole) | Dup (Chr9) | Dup (Whole) | Inv (Chr9) | Inv (Whole) | Ins (Chr9) | Ins (Whole) | TRA (Chr9) | TRA (Whole) | UNK (Chr9) | UNK (Whole |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
