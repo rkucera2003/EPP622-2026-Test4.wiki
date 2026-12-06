@@ -5,6 +5,7 @@ Walk through your mapping qc and featureCounts output. From STAR, what fraction 
 <img width="499" height="133" alt="image" src="https://github.com/user-attachments/assets/eab9919a-44c4-402f-a2d3-b50f3fb20d68" />
 <img width="540" height="134" alt="image" src="https://github.com/user-attachments/assets/7bf2cd05-1045-4362-908c-9a234a905997" />
 
+As shown in the attached datasheets, sample SRR13615653 (Ctrl) has 56762472 total reads, which is approximately 3x more sequencing depth than the others. 
 
 
 Look at your PCA or sample-distance plot. Do the samples group by treatment? If a replicate misbehaves in an RNASeq analysis, what would you do about it in a real project and what are the consequences of dropping it?
