@@ -253,3 +253,5 @@ GO and KEGG plots:
 [GO_GSEA_dotplot.pdf](https://github.com/user-attachments/files/35949191/GO_GSEA_dotplot.pdf)
 [GO_GSEA_ridgeplot.pdf](https://github.com/user-attachments/files/35949192/GO_GSEA_ridgeplot.pdf)
 [KEGG_GSEA_dotplot.pdf](https://github.com/user-attachments/files/35949193/KEGG_GSEA_dotplot.pdf)
+
+path to GO and KEGG plots/data: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/4_deseq2
