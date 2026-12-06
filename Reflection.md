@@ -3,6 +3,8 @@
 Walk through your mapping qc and featureCounts output. From STAR, what fraction of reads mapped uniquely, unmapped, and multimapped? Is anything in those numbers a red flag, and how would you know? For featureCounts, what percent of reads have features (assigned), unassigned due to multimapping, unassigned due to lack of a feature, and unassigned due to abiguity? What do each of these categories mean? Is anything in those numbers a red flag, and how would you know?
 
 <img width="499" height="133" alt="image" src="https://github.com/user-attachments/assets/eab9919a-44c4-402f-a2d3-b50f3fb20d68" />
+<img width="540" height="134" alt="image" src="https://github.com/user-attachments/assets/7bf2cd05-1045-4362-908c-9a234a905997" />
+
 
 
 Look at your PCA or sample-distance plot. Do the samples group by treatment? If a replicate misbehaves in an RNASeq analysis, what would you do about it in a real project and what are the consequences of dropping it?
