@@ -245,7 +245,7 @@ rownames(res)[idx]
 path to DESeq2 results table of differentially expressed genes:
 /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/4_deseq2/DESeq2_annotated_results.csv
 
-Significance thresholds: 
+Significance thresholds: Genes were considered significantly differentially expressed if they had an adjusted p-value (false discovery rate, FDR) ≤ 0.10 and an absolute log2 fold change (|log2FC|) ≥ 1, corresponding to at least a two-fold difference in expression between obese and control samples.
 
 path to all results and plots: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/4_deseq2
 
