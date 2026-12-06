@@ -242,8 +242,8 @@ idx <- identify(res$baseMean, res$log2FoldChange)
 rownames(res)[idx]
 
 ```
-
-
+path to results and plots: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/4_deseq2
+plots:
 [GO_GSEA_dotplot.pdf](https://github.com/user-attachments/files/35949191/GO_GSEA_dotplot.pdf)
 [GO_GSEA_ridgeplot.pdf](https://github.com/user-attachments/files/35949192/GO_GSEA_ridgeplot.pdf)
 [KEGG_GSEA_dotplot.pdf](https://github.com/user-attachments/files/35949193/KEGG_GSEA_dotplot.pdf)
