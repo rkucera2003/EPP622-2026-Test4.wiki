@@ -424,7 +424,7 @@ EnhancedVolcano(
   y = "padj",
   lab = rownames(res_condition),
   pCutoff = 0.10,
-  FCcutoff = 1
+  FCcutoff = 1,
   title = "Obese vs Control",
   subtitle = "FDR ≤ 0.10 and |log2FC| ≥ 1"
 )
