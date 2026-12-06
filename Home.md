@@ -117,7 +117,7 @@ multiqc ./trimmed_fastqc_output
 ```
 mulitqc report path: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/multiqc_report_1.html
 
-## Mapping reads with STAR
+## Generation of Index Files
 ```bash
 #!/bin/bash
 #SBATCH --job-name star_index
@@ -142,6 +142,80 @@ STAR \
 --sjdbGTFfile /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/refrence_genome/gencode.v38.primary_assembly.annotation.gtf \
 --sjdbOverhang 75
 ```
+
+## Map reads to reference genome
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=star
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=rkucera@vols.utk.edu
+#SBATCH --mem=64G
+
+module load star/2.7.6a
+
+BASE_DIR="/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq"
+INDEX_DIR="${BASE_DIR}/refrence_genome"
+
+for GROUP in ctrl Ob_F; do
+  IN_DIR="${BASE_DIR}/${GROUP}_trimmed"
+  OUT_DIR="${BASE_DIR}/2_mapping_star/${GROUP}"
+  mkdir -p "${OUT_DIR}"
+  cd "${OUT_DIR}"
+
+  for R1 in "${IN_DIR}"/*_1*.fastq*; do
+    R2=$(echo "$R1" | sed 's/_1/_2/')
+    SAMPLE=$(basename "$R1" | sed -E 's/_1.*\.(fastq|fq)(\.gz)?$//')
+
+    STAR \
+      --genomeDir "${INDEX_DIR}" \
+      --readFilesIn "$R1" "$R2" \
+      --runThreadN 8 \
+      --outFileNamePrefix "${OUT_DIR}/${SAMPLE}." \
+      --outSAMtype BAM SortedByCoordinate \
+      --quantMode GeneCounts \
+      --outTmpDir "${OUT_DIR}/tmp_${SAMPLE}/"
+  done
+done
+```
+
+## Read Counts
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=featurecounts
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=rkucera@vols.utk.edu
+#SBATCH --mem=64G
+
+module load anaconda3/2024.06
+
+conda activate /lustre/isaac24/scratch/rkucera/miniconda3/envs/rnaseq
+
+featureCounts \
+    -p \
+    -s 1 \
+    -T 8 \
+    -t gene \
+    -g gene_id \
+    -F GTF \
+    -a gencode.v38.primary_assembly.annotation.gtf \
+    -o counts_matrix.txt \
+    *.Aligned.sortedByCoord.out.bam
+```
+
 
 
 
