@@ -116,6 +116,7 @@ FASTQC output path:/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc
 multiqc ./trimmed_fastqc_output
 ```
 mulitqc report path: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/multiqc_report_1.html
+multiqc report path for UNTRIMMED: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/1_fastqc/multiqc_data/multiqc_report.html
 
 ## Generation of Index Files
 ```bash
