@@ -185,9 +185,9 @@ for GROUP in ctrl Ob_F; do
   done
 done
 ```
-output path for ctrl group: rkucera@login2:/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/2_mapping_star/ctrl
+output path for ctrl group: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/2_mapping_star/ctrl
 
-output path for Ob_F group: rkucera@login2:/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/2_mapping_star/Ob_F
+output path for Ob_F group: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/2_mapping_star/Ob_F
 
 
 ## Read Counts
