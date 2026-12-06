@@ -242,7 +242,12 @@ idx <- identify(res$baseMean, res$log2FoldChange)
 rownames(res)[idx]
 
 ```
-path to results and plots: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/4_deseq2
+path to DESeq2 results table of differentially expressed genes:
+/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/4_deseq2/DESeq2_annotated_results.csv
+
+Significance thresholds: 
+
+path to all results and plots: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/4_deseq2
 
 plots:
 [GO_GSEA_dotplot.pdf](https://github.com/user-attachments/files/35949191/GO_GSEA_dotplot.pdf)
