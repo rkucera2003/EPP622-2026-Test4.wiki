@@ -185,6 +185,10 @@ for GROUP in ctrl Ob_F; do
   done
 done
 ```
+output path for ctrl group: rkucera@login2:/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/2_mapping_star/ctrl
+
+output path for Ob_F group: rkucera@login2:/lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/2_mapping_star/Ob_F
+
 
 ## Read Counts
 
@@ -216,6 +220,8 @@ featureCounts \
     -o counts_matrix.txt \
     *.Aligned.sortedByCoord.out.bam
 ```
+Counts path: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/3_counts/counts_matrix.txt
+
 
 ## SAMTOOLS Stats
 
