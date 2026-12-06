@@ -217,6 +217,33 @@ featureCounts \
     *.Aligned.sortedByCoord.out.bam
 ```
 
+## SAMTOOLS Stats
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=featurecounts
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=8
+#SBATCH -A ISAAC-UTK0505
+#SBATCH --partition=short
+#SBATCH --qos=short
+#SBATCH --time=02:00:00
+#SBATCH --mail-type=BEGIN,END,FAIL
+#SBATCH --mail-user=rkucera@vols.utk.edu
+#SBATCH --mem=64G
+
+module load samtools
+
+for bam in *.Aligned.sortedByCoord.out.bam
+do
+    samtools stats "$bam" > "${bam%.bam}.stats"
+done
+```
+## combine with mulitqc
+```bash
+multiqc .
+```
+results path: /lustre/isaac24/proj/UTK0505/rkucera/module_4/rnaseq/3_counts/stats/multiqc_report.html
 
 
 
