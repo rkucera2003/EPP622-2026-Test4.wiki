@@ -9,4 +9,8 @@ As shown in the attached datasheets, sample SRR13615653 (Ctrl) has 56762472 tota
 
 
 Look at your PCA or sample-distance plot. Do the samples group by treatment? If a replicate misbehaves in an RNASeq analysis, what would you do about it in a real project and what are the consequences of dropping it?
+
+The samples do not group by treatment- control and obese samples are distributed throughout. If a replicate misbehaves you can throw it out, but you are potentially manipulating your results.
 Counting reads per gene requires an annotation. Name one specific way your annotation choice (its completeness, how it handles isoforms, how reads on feature boundaries are assigned) could change which genes come out significant.
+
+Different isoform annotations can change gene-level counts, which changes fold-change estimates, p-values, and ultimately which genes are declared significant.
